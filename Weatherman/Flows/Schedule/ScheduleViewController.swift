@@ -1,10 +1,11 @@
 import UIKit
 
-class SuggestionsViewController: UIViewController {
+final class ScheduleViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        title = "Schedule"
         view.backgroundColor = .orange
     }
 

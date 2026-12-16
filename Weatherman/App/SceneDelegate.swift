@@ -11,19 +11,23 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let scene = (scene as? UIWindowScene) else { return }
         
         window = UIWindow(windowScene: scene)
-        let homeVC = HomeViewController()
-        homeVC.tabBarItem = UITabBarItem(title: "Home", image: UIImage(systemName: "house"), tag: 0)
         
-        let suggestionsVC = SuggestionsViewController()
-        suggestionsVC.tabBarItem = UITabBarItem(title: "Suggestions", image: UIImage(systemName: "sparkles"), tag: 1)
+        let homeVC = HomeVC()
+        let homeNav = UINavigationController(rootViewController: homeVC)
+        homeNav.tabBarItem = UITabBarItem(title: "Home", image: UIImage(systemName: "house"), tag: 0)
         
-        let preferencesVC = PreferencesViewController()
-        preferencesVC.tabBarItem = UITabBarItem(title: "Preferences", image: UIImage(systemName: "switch.2"), tag: 2)
+        let scheduleVC = ScheduleViewController()
+        let scheduleNav = UINavigationController(rootViewController: scheduleVC)
+        scheduleNav.tabBarItem = UITabBarItem(title: "Schedule", image: UIImage(systemName: "calendar"), tag: 1)
+        
+        let preferencesVC = PreferencesVC()
+        let preferencesNav = UINavigationController(rootViewController: preferencesVC)
+        preferencesNav.tabBarItem = UITabBarItem(title: "Preferences", image: UIImage(systemName: "switch.2"), tag: 2)
         
         let tabBarController = UITabBarController()
-        tabBarController.viewControllers = [homeVC, suggestionsVC, preferencesVC]
+        tabBarController.viewControllers = [homeNav, scheduleNav, preferencesNav]
         
-        window?.rootViewController = UINavigationController(rootViewController: tabBarController)
+        window?.rootViewController = tabBarController
         window?.makeKeyAndVisible()
     }
 
@@ -54,7 +58,5 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use this method to save data, release shared resources, and store enough scene-specific state information
         // to restore the scene back to its current state.
     }
-
-
 }
 
