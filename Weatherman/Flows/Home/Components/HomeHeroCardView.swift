@@ -11,12 +11,12 @@ final class HomeHeroCardView: UIView {
     }
     
     private let topRowStack = UIStackView()
-    private let badgeContainer = UIView()
+    private let badgeContainer = PillView()
     private let badgeStack = UIStackView()
     private let badgeIcon = UIImageView()
     private let badgeLabel = UILabel()
     
-    private let locationContainer = UIView()
+    private let locationContainer = PillView()
     private let locationLabel = UILabel()
     
     private let headlineLabel = UILabel()
@@ -37,14 +37,6 @@ final class HomeHeroCardView: UIView {
         setupConstraints()
     }
     
-    override func layoutSubviews() {
-        super.layoutSubviews()
-
-        badgeContainer.layer.cornerRadius = badgeContainer.bounds.height * 0.5
-        locationContainer.layer.cornerRadius = locationContainer.bounds.height * 0.5
-    }
-    
-    @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
@@ -68,13 +60,13 @@ final class HomeHeroCardView: UIView {
         badgeContainer.clipsToBounds = true
         badgeContainer.translatesAutoresizingMaskIntoConstraints = false
         
-        badgeLabel.applyDynamicFont(size: 11, weight: .bold, textStyle: .caption2)
-        badgeLabel.textColor = UIColor.white.withAlphaComponent(0.95)
+        badgeLabel.applyDynamicFont(size: 12, weight: .bold, textStyle: .caption1)
+        badgeLabel.textColor = .white
         badgeLabel.numberOfLines = 1
         badgeLabel.translatesAutoresizingMaskIntoConstraints = false
         
         badgeIcon.image = UIImage(systemName: "sparkles")?.withConfiguration(UIImage.SymbolConfiguration(font: badgeLabel.font))
-        badgeIcon.tintColor = UIColor.white.withAlphaComponent(0.95)
+        badgeIcon.tintColor = .white
         badgeIcon.contentMode = .scaleAspectFit
         badgeIcon.translatesAutoresizingMaskIntoConstraints = false
         
@@ -88,8 +80,8 @@ final class HomeHeroCardView: UIView {
         locationContainer.clipsToBounds = true
         locationContainer.translatesAutoresizingMaskIntoConstraints = false
         
-        locationLabel.applyDynamicFont(size: 11, weight: .bold, textStyle: .caption2)
-        locationLabel.textColor = UIColor.white.withAlphaComponent(0.85)
+        locationLabel.applyDynamicFont(size: 12, weight: .bold, textStyle: .caption1)
+        locationLabel.textColor = .white
         locationLabel.numberOfLines = 1
         locationLabel.translatesAutoresizingMaskIntoConstraints = false
         
@@ -103,7 +95,7 @@ final class HomeHeroCardView: UIView {
         headlineLabel.numberOfLines = 0
         
         summaryLabel.applyDynamicFont(size: 13, weight: .medium, textStyle: .footnote)
-        summaryLabel.textColor = UIColor.white.withAlphaComponent(0.92)
+        summaryLabel.textColor = .white
         summaryLabel.numberOfLines = 0
         
         copyStack.axis = .vertical
@@ -117,8 +109,7 @@ final class HomeHeroCardView: UIView {
         
         highlightLabel.applyDynamicFont(size: 11, weight: .bold, textStyle: .caption1)
         highlightLabel.textColor = .white
-        highlightLabel.numberOfLines = 1
-        highlightLabel.lineBreakMode = .byTruncatingTail
+        highlightLabel.numberOfLines = 0
         highlightLabel.translatesAutoresizingMaskIntoConstraints = false
         
         highlightIcon.image = UIImage(systemName: "lightbulb.fill")?.withConfiguration(UIImage.SymbolConfiguration(font: highlightLabel.font))
@@ -127,7 +118,7 @@ final class HomeHeroCardView: UIView {
         highlightIcon.translatesAutoresizingMaskIntoConstraints = false
         
         highlightStack.axis = .horizontal
-        highlightStack.spacing = 8
+        highlightStack.spacing = 6
         highlightStack.alignment = .center
         highlightStack.translatesAutoresizingMaskIntoConstraints = false
         
@@ -172,10 +163,10 @@ final class HomeHeroCardView: UIView {
             badgeStack.trailingAnchor.constraint(equalTo: badgeContainer.trailingAnchor, constant: -10),
             badgeStack.bottomAnchor.constraint(equalTo: badgeContainer.bottomAnchor, constant: -5),
             
-            locationLabel.topAnchor.constraint(equalTo: locationContainer.topAnchor, constant: 4),
-            locationLabel.leadingAnchor.constraint(equalTo: locationContainer.leadingAnchor, constant: 9),
-            locationLabel.trailingAnchor.constraint(equalTo: locationContainer.trailingAnchor, constant: -9),
-            locationLabel.bottomAnchor.constraint(equalTo: locationContainer.bottomAnchor, constant: -4),
+            locationLabel.topAnchor.constraint(equalTo: locationContainer.topAnchor, constant: 5),
+            locationLabel.leadingAnchor.constraint(equalTo: locationContainer.leadingAnchor, constant: 10),
+            locationLabel.trailingAnchor.constraint(equalTo: locationContainer.trailingAnchor, constant: -10),
+            locationLabel.bottomAnchor.constraint(equalTo: locationContainer.bottomAnchor, constant: -5),
             
             highlightStack.topAnchor.constraint(equalTo: highlightContainer.topAnchor, constant: 8),
             highlightStack.leadingAnchor.constraint(equalTo: highlightContainer.leadingAnchor, constant: 12),
